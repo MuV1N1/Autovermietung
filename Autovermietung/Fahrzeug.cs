@@ -1,141 +1,87 @@
 namespace Autovermietung;
 
-public class Fahrzeug
+public abstract class Fahrzeug
 {
     private string marke;
     private string modell;
     private string farbe;
-    private string kennzeichen;
+
     private double tagesmietpreis;
 
-    private static int _fahrzeugZaehler;
-    private static int maxMietdauer = 28;
+    public int Kilometerstand { get; private set; }
+    public bool Verfuegbar { get; private set; } = true;
+
+    protected Fahrzeug(string marke, string modell, string farbe, double tagesmietpreis)
+    {
+        Marke = marke;
+        Modell = modell;
+        Farbe = farbe;
+        Tagesmietpreis = tagesmietpreis;
+    }
 
     public string Marke
     {
         get => marke;
-        set
-        {
-            if (value == "")
-                Console.WriteLine("Bitte Marke eingeben!");
-            else
-                marke = value;
-        }
+        set => marke = string.IsNullOrWhiteSpace(value) ? "Unbekannt" : value;
     }
 
     public string Modell
     {
         get => modell;
-        set
-        {
-            if (value == "")
-                Console.WriteLine("Bitte Modell eingeben!");
-            else
-                modell = value;
-        }
+        set => modell = string.IsNullOrWhiteSpace(value) ? "Unbekannt" : value;
     }
 
     public string Farbe
     {
         get => farbe;
-        set => farbe = value;
-    }
-
-    public string Kennzeichen
-    {
-        get => kennzeichen;
-        set => kennzeichen = value;
+        set => farbe = string.IsNullOrWhiteSpace(value) ? "Unbekannt" : value;
     }
 
     public double Tagesmietpreis
     {
         get => tagesmietpreis;
-        private set
-        {
-            if (value < 0)
-                Console.WriteLine("Ein Mietpreis von unter 0€ geht nicht");
-            else
-                tagesmietpreis = value;
-        }
+        private set => tagesmietpreis = value < 0 ? 0 : value;
     }
 
-    public int Kilometerstand { get; private set; } = 0;
-
-    public bool Verfuegbar { get; private set; } = true;
-
-    public Fahrzeug(string marke, string modell, string farbe, string kennzeichen, double tagesmietpreis)
+    public virtual void Fahren(int kilometer)
     {
-        Marke = marke;
-        Modell = modell;
-        Farbe = farbe;
-        Kennzeichen = kennzeichen;
-        Tagesmietpreis = tagesmietpreis;
-        _fahrzeugZaehler++;
+        if (kilometer <= 0)
+        {
+            Console.WriteLine("Die Kilometeranzahl muss größer als 0 sein.");
+            return;
+        }
+
+        Kilometerstand += kilometer;
+        Console.WriteLine($"{Marke} {Modell} ist {kilometer} km gefahren.");
     }
 
-    public void Fahren(int km)
+    public virtual void Mieten(int tage)
     {
-        const string car = "O--";
-        const int topY = 0;
-        const int carY = 2;
-        const int goalY = 4;
-
-        int consoleWidth = Console.WindowWidth;
-        int trackWidth = Math.Max(10, consoleWidth - 2);
-
-        for (int step = 0; step < km; step++)
+        if (tage <= 0)
         {
-            Console.Clear();
-
-            Console.SetCursorPosition(0, topY);
-            Console.WriteLine("|" + new string('=', Math.Max(0, trackWidth - 2)) + " START " +
-                              new string('=', Math.Max(0, trackWidth - 8)) + "|");
-
-            Console.SetCursorPosition(0, goalY);
-            Console.WriteLine("|" + new string('=', Math.Max(0, trackWidth - 2)) + " ZIEL " +
-                              new string('=', Math.Max(0, trackWidth - 7)) + "|");
-
-            int maxX = Math.Max(0, consoleWidth - car.Length);
-            int x = Math.Min(step, maxX);
-
-            Console.SetCursorPosition(x, carY);
-            Console.Write(car);
-
-            Thread.Sleep(50);
+            Console.WriteLine("Die Mietdauer muss größer als 0 sein.");
+            return;
         }
 
-        Kilometerstand += km;
+        Verfuegbar = false;
+        Console.WriteLine($"{Marke} {Modell} wurde für {tage} Tage gemietet.");
     }
 
-    public void Mieten(int tage)
-    {
-        if (tage > maxMietdauer)
-        {
-            Console.WriteLine("Die Mietdauer darf maximal " + maxMietdauer + " Tage betragen!");
-        }
-        else
-        {
-            Verfuegbar = false;
-        }
-    }
-
-    public void Rueckgabe()
+    public virtual void Rueckgabe()
     {
         Verfuegbar = true;
+        Console.WriteLine($"{Marke} {Modell} wurde zurückgegeben.");
     }
+
+    public virtual void Waschen()
+    {
+        Console.WriteLine($"{Marke} {Modell} wurde gewaschen.");
+    }
+
+    public abstract void StatusAnzeigen();
 
     public static int getFlottenGroesse()
     {
-        return _fahrzeugZaehler;
-    }
-
-    public double KmInMeilen(double km)
-    {
-        return km / 1.60934;
-    }
-
-    public double MeilenInKm(double meilen)
-    {
-        return meilen * 1.60934;
+        return 0;
     }
 }

@@ -4,13 +4,15 @@ class Program
 {
     static void Main(string[] args)
     {
-        Fahrzeug fahrzeug1 = new Fahrzeug("Renault", "Clio", "Grau", "ROW-MK-77", 100);
-        Fahrzeug fahrzeug2 = new Fahrzeug("Opel", "Zafira Life M", "Schwarz", "ROW-SJ-2307", 200);
-        Fahrzeug fahrzeug3 = new Fahrzeug("Skoda", "Fabia", "Grau", "ROW-ts-2307", 300);
+        PKW pkw = new PKW("Mercedes", "AMG", "Grau", 10000);
+        Elektrofahrzeug elektrofahrzeug = new Elektrofahrzeug("Audi", "A3", "Blau", 12000);
+        Kleinwagen kleinwagen = new Kleinwagen("BMW", "M3", "Grau", 15000);
+        Transporter transporter = new Transporter("Volvo", "XC90", "Grau", 18000, 100);
         
-        fahrzeug1.Mieten(10);
-        fahrzeug1.Fahren(500);
-        fahrzeug1.Rueckgabe();
+        pkw.StatusAnzeigen();
+        elektrofahrzeug.StatusAnzeigen();
+        kleinwagen.StatusAnzeigen();
+        transporter.StatusAnzeigen();
         
         Console.WriteLine(Fahrzeug.getFlottenGroesse());
 
