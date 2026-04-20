@@ -7,7 +7,7 @@ public class PKW : Fahrzeug
     public int Tankstand
     {
         get => tankstand;
-        private set => tankstand = Math.Clamp(value, 0, 100);
+        private set => tankstand = value;
     }
 
     public PKW(string marke, string modell, string farbe, double tagesmietpreis)

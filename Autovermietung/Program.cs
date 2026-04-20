@@ -9,12 +9,11 @@ class Program
         Kleinwagen kleinwagen = new Kleinwagen("BMW", "M3", "Grau", 15000);
         Transporter transporter = new Transporter("Volvo", "XC90", "Grau", 18000, 100);
         
+        kleinwagen.SparsamFahren(true);
+        
         pkw.StatusAnzeigen();
         elektrofahrzeug.StatusAnzeigen();
         kleinwagen.StatusAnzeigen();
         transporter.StatusAnzeigen();
-        
-        Console.WriteLine(Fahrzeug.getFlottenGroesse());
-
     }
 }

@@ -7,7 +7,7 @@ public class Elektrofahrzeug : Fahrzeug
     public int Ladezustand
     {
         get => ladezustand;
-        private set => ladezustand = Math.Clamp(value, 0, 100);
+        private set => ladezustand = value;
     }
 
     public Elektrofahrzeug(string marke, string modell, string farbe, double tagesmietpreis)
